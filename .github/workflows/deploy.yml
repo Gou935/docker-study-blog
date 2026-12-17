@@ -35,6 +35,7 @@ jobs:
           context: .
           file: Dockerfile.site
           push: true
+          platform: linux/amd64,linux/arm64   # 兩種晶片都建：雲端 amd64、Apple 晶片 arm64
           tags: gou935/study-blog:latest
           cache-from: type=gha
           cache-to: type=gha,mode=max
