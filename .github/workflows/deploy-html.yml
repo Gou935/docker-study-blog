@@ -1,0 +1,47 @@
+name: web 目錄 → test → build → deploy 推 gou935/study-html
+
+on:
+  push:
+    branches: [main]
+    paths:            # 只有 web/ 或本檔變動才觸發（部落格那條管線各自獨立）
+      - web/**
+      - .github/workflows/deploy-html.yml
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: test 網頁（檔案要在、起碼有 title）
+        run: |
+          test -f web/index.html && echo "index.html 在"
+          test -f web/Dockerfile && echo "Dockerfile 在"
+          grep -q "<title>" web/index.html && echo "有 title"
+
+  build-and-push:
+    runs-on: ubuntu-latest
+    needs: test       # test 沒綠，這邊整個 skip（紅燈擋部署）
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKER_USERNAME }}
+          password: ${{ secrets.DOCKER_ACCESS_TOKEN }}
+      - uses: docker/setup-qemu-action@v3
+      - name: 建跨架構 builder
+        run: docker buildx create --use --name cross --driver docker-container
+      - name: build & push（amd64 + arm64）
+        run: |
+          docker buildx build --platform linux/amd64,linux/arm64 \
+            -f web/Dockerfile -t gou935/study-html:latest --push web
+      - name: 驗收 Hub 上兩種架構都在
+        run: |
+          docker buildx imagetools inspect --raw gou935/study-html:latest > /tmp/m.json
+          python3 - <<'EOF'
+          import json
+          m = json.load(open('/tmp/m.json'))
+          archs = sorted(x['platform'].get('architecture') for x in m['manifests']
+                         if x.get('platform', {}).get('architecture') != 'unknown')
+          print('manifest 裡的架構：', archs)
+          assert 'arm64' in archs and 'amd64' in archs, '缺架構！'
+          EOF
