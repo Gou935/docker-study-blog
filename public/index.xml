@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0">
+    <channel>
+      <title>小雲的學習部落格</title>
+      <link>https://localhost</link>
+      <description>最近的 10 條筆記 on 小雲的學習部落格</description>
+      <generator>Quartz -- quartz.jzhao.xyz</generator>
+      <item>
+    <title>第一篇：Git 的六個動作</title>
+    <link>https://localhost/%E7%AC%AC%E4%B8%80%E7%AF%87%EF%BC%9Agit-%E7%9A%84%E5%85%AD%E5%80%8B%E5%8B%95%E4%BD%9C</link>
+    <guid>https://localhost/%E7%AC%AC%E4%B8%80%E7%AF%87%EF%BC%9Agit-%E7%9A%84%E5%85%AD%E5%80%8B%E5%8B%95%E4%BD%9C</guid>
+    <description><![CDATA[ Git 就像遊戲存檔點。我最常用的六個動作： 建立倉庫：git init 追加檔案：git add 推入存檔：git commit、git push 觀看紀錄：git log 比較存檔：git diff 拉下存檔：git pull 寫錯了也不怕，每一筆存檔都還在。. ]]></description>
+    <pubDate>Thu, 17 Dec 2026 09:04:31 GMT</pubDate>
+  </item><item>
+    <title>第三篇：組員C 跑不起來的那一天</title>
+    <link>https://localhost/%E7%AC%AC%E4%B8%89%E7%AF%87%EF%BC%9A%E7%B5%84%E5%93%A1c-%E8%B7%91%E4%B8%8D%E8%B5%B7%E4%BE%86%E7%9A%84%E9%82%A3%E4%B8%80%E5%A4%A9</link>
+    <guid>https://localhost/%E7%AC%AC%E4%B8%89%E7%AF%87%EF%BC%9A%E7%B5%84%E5%93%A1c-%E8%B7%91%E4%B8%8D%E8%B5%B7%E4%BE%86%E7%9A%84%E9%82%A3%E4%B8%80%E5%A4%A9</guid>
+    <description><![CDATA[ 組員C 想幫我改版面（compose 實測：存檔就更新），把部落格抓回去一跑，就出現： npx: command not found 他的電腦沒有裝 nvm 和 npm。與其一個一個教他裝，我想把「我這邊能跑的環境」整包交給他。 這一篇先記下問題，答案等我學會容器再補上。. ]]></description>
+    <pubDate>Thu, 17 Dec 2026 09:04:31 GMT</pubDate>
+  </item><item>
+    <title>小雲的學習部落格</title>
+    <link>https://localhost/</link>
+    <guid>https://localhost/</guid>
+    <description><![CDATA[ 這裡是我的學習筆記。每學到一個新東西，就寫成一篇，寫給未來的自己看。 第一篇：Git 的六個動作 第二篇：部落格怎麼自動上線 第三篇：組員C 跑不起來的那一天 . ]]></description>
+    <pubDate>Wed, 16 Dec 2026 18:49:25 GMT</pubDate>
+  </item><item>
+    <title>第二篇：部落格怎麼自動上線</title>
+    <link>https://localhost/%E7%AC%AC%E4%BA%8C%E7%AF%87%EF%BC%9A%E9%83%A8%E8%90%BD%E6%A0%BC%E6%80%8E%E9%BA%BC%E8%87%AA%E5%8B%95%E4%B8%8A%E7%B7%9A</link>
+    <guid>https://localhost/%E7%AC%AC%E4%BA%8C%E7%AF%87%EF%BC%9A%E9%83%A8%E8%90%BD%E6%A0%BC%E6%80%8E%E9%BA%BC%E8%87%AA%E5%8B%95%E4%B8%8A%E7%B7%9A</guid>
+    <description><![CDATA[ 我用 Markdown 寫文章，推上 GitHub 之後，Quartz 會把文章建置成網頁，再自動上線。 在自己電腦預覽時，我打的是： npx quartz build --serve 這行指令要電腦裡有 Node 和 npm 才能跑。. ]]></description>
+    <pubDate>Wed, 16 Dec 2026 18:49:25 GMT</pubDate>
+  </item><item>
+    <title>練習：引號壞掉的標題（已修好）</title>
+    <link>https://localhost/%E7%B7%B4%E7%BF%92%E5%A3%9E%E6%8E%89</link>
+    <guid>https://localhost/%E7%B7%B4%E7%BF%92%E5%A3%9E%E6%8E%89</guid>
+    <description><![CDATA[ 這篇是用來測試「紅燈 → 修好 → 綠燈」的。. ]]></description>
+    <pubDate>Wed, 16 Dec 2026 16:00:00 GMT</pubDate>
+  </item><item>
+    <title>標籤索引</title>
+    <link>https://localhost/tags/</link>
+    <guid>https://localhost/tags/</guid>
+    <description><![CDATA[  ]]></description>
+    <pubDate>Thu, 17 Dec 2026 09:50:16 GMT</pubDate>
+  </item><item>
+    <title>docker</title>
+    <link>https://localhost/tags/docker</link>
+    <guid>https://localhost/tags/docker</guid>
+    <description><![CDATA[  ]]></description>
+    <pubDate>Thu, 17 Dec 2026 09:50:16 GMT</pubDate>
+  </item><item>
+    <title>git</title>
+    <link>https://localhost/tags/git</link>
+    <guid>https://localhost/tags/git</guid>
+    <description><![CDATA[  ]]></description>
+    <pubDate>Thu, 17 Dec 2026 09:50:16 GMT</pubDate>
+  </item><item>
+    <title>quartz</title>
+    <link>https://localhost/tags/quartz</link>
+    <guid>https://localhost/tags/quartz</guid>
+    <description><![CDATA[  ]]></description>
+    <pubDate>Thu, 17 Dec 2026 09:50:16 GMT</pubDate>
+  </item>
+    </channel>
+  </rss>
