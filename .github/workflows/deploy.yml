@@ -30,13 +30,26 @@ jobs:
           username: ${{ secrets.DOCKER_USERNAME }}
           password: ${{ secrets.DOCKER_ACCESS_TOKEN }}
       - uses: docker/setup-qemu-action@v3   # 補上 arm64 模擬器，否則雲端會默默丟掉 arm64
-      - uses: docker/setup-buildx-action@v3
-      - uses: docker/build-push-action@v6
-        with:
-          context: .
-          file: Dockerfile.site
-          push: true
-          platform: linux/amd64,linux/arm64   # 兩種晶片都建：雲端 amd64、Apple 晶片 arm64
-          tags: gou935/study-blog:latest
-          cache-from: type=registry,ref=gou935/study-blog:buildcache
-          cache-to: type=registry,ref=gou935/study-blog:buildcache,mode=max
+      - name: 建跨架構 builder（docker-container 驅動才支援多架構）
+        run: |
+          docker buildx create --use --name cross --driver docker-container
+          docker buildx inspect --bootstrap | grep -i platforms
+      - name: 確認 arm64 模擬可用
+        run: docker run --rm --platform linux/arm64 alpine:3.20 uname -m
+      - name: build & push（amd64 + arm64）
+        run: |
+          docker buildx build --platform linux/amd64,linux/arm64 \
+            -f Dockerfile.site -t gou935/study-blog:latest --push \
+            --cache-from type=registry,ref=gou935/study-blog:buildcache \
+            --cache-to type=registry,ref=gou935/study-blog:buildcache,mode=max .
+      - name: 驗收 Hub 上兩種架構都在
+        run: |
+          docker buildx imagetools inspect --raw gou935/study-blog:latest > /tmp/m.json
+          python3 - <<'EOF'
+          import json
+          m = json.load(open('/tmp/m.json'))
+          archs = sorted(x['platform'].get('architecture') for x in m['manifests']
+                         if x.get('platform', {}).get('architecture') != 'unknown')
+          print('manifest 裡的架構：', archs)
+          assert 'arm64' in archs and 'amd64' in archs, '缺架構！'
+          EOF
