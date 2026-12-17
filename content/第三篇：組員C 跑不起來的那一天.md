@@ -2,7 +2,7 @@
 title: 第三篇：組員C 跑不起來的那一天
 tags: [docker]
 ---
-組員C 想幫我改版面，把部落格抓回去一跑，就出現：
+組員C 想幫我改版面（compose 實測：存檔就更新），把部落格抓回去一跑，就出現：
 
 ```
 npx: command not found
